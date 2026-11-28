@@ -15,6 +15,7 @@ import "./styles/scenes.css";
 import "./styles/assistant.css";
 import "./styles/finance.css";
 import "./styles/phone.css";
+import "./styles/dark-fantasy.css";
 
 if (!isTauri() && import.meta.env.PROD) {
   // Offline support, and a request that the browser keeps this site's data rather than clearing it when space runs low.

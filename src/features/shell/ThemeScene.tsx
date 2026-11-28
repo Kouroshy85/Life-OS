@@ -1,7 +1,5 @@
 /**
- * The illustrated world behind each theme. Everything is drawn here as vector shapes,
- * so it stays sharp at any window size and adds nothing to download. Scenes sit at the
- * edges of the screen, behind panels that are made solid enough to keep text readable.
+ * Decorative worlds behind the app shell and the Relax timer.
  */
 
 import { useApp } from "../../state/store";
@@ -305,6 +303,7 @@ function WineScene() {
 }
 
 const SCENES: Record<string, () => React.JSX.Element> = {
+  "dark-fantasy": () => <div className="scene abbey-backdrop" />,
   jungle: JungleScene,
   shadow: ShadowScene,
   strawberry: StrawberryScene,

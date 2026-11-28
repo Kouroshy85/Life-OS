@@ -4,7 +4,7 @@ import { contrast, DEFAULT_THEME, hexToTriplet, readableOn, THEMES, themeById, t
 
 describe("themes", () => {
   it("includes Lavender and retains the saved theme IDs", () => {
-    expect(THEMES.map((t) => t.id)).toEqual(["lavender", "default", "jungle", "shadow", "strawberry", "neutral", "sky", "wine"]);
+    expect(THEMES.map((t) => t.id)).toEqual(["lavender", "default", "jungle", "shadow", "strawberry", "neutral", "sky", "wine", "dark-fantasy"]);
   });
 
   it("uses your exact neutral elegance colours", () => {

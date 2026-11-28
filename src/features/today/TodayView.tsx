@@ -22,6 +22,7 @@ import {
 } from "../../state/store";
 import { LiquidGlass } from "../../ui/LiquidGlass";
 import { LiveClock, NotesSection } from "./NotesDeck";
+import { AbbeyFrame } from "./AbbeyFrame";
 import { Button, ProgressRing } from "../../ui/primitives";
 
 export function TodayView() {
@@ -72,8 +73,8 @@ export function TodayView() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
+      <div className="page-head today-masthead">
+        <div className="today-masthead__copy">
           <div className="eyebrow">{formatLongDate(today)}</div>
           <div className="today-head">
             <h1 className="page-title" tabIndex={-1} data-page-heading>
@@ -83,6 +84,7 @@ export function TodayView() {
           </div>
           <p className="page-sub">{summary}</p>
         </div>
+        {s.theme === "dark-fantasy" && !s.lite && <AbbeyFrame />}
       </div>
 
       {isNewUser && !s.flags.welcomeDismissed ? (

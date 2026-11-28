@@ -3,7 +3,7 @@
  * Stylesheets only refer to the tokens these values fill in.
  */
 
-export type ThemeId = "lavender" | "default" | "jungle" | "shadow" | "strawberry" | "neutral" | "sky" | "wine";
+export type ThemeId = "lavender" | "default" | "jungle" | "shadow" | "strawberry" | "neutral" | "sky" | "wine" | "dark-fantasy";
 
 export interface Theme {
   id: ThemeId;
@@ -173,6 +173,20 @@ export const THEMES: Theme[] = [
     planDefault: "#cf5f70", planGoal: "#e0b4bb", planEvent: "#b38a5a", plan4: "#8c6bb0", now: "#ff5a6e",
     glass: "#240c10", overlay: "#050102", titleFrom: "#fbeff0", titleTo: "#cf5f70",
     cdDark: "#1a0508", cdMid: "#3d0a14", cdLight: "#cf5f70", panel: 0.9,
+  },
+  {
+    id: "dark-fantasy",
+    scheme: "dark",
+    bg: "#121415", bg2: "#1b1d1e", bg3: "#252728", card: "#202221",
+    ink: "#e5d9c0", well: "#0c1012", shadow: "#080a0b",
+    text: "#f2eddf", text2: "#c5c1b6", text3: "#a5a398", onAccent: "#201b13",
+    a300: "#e8cca0", a400: "#d5b984", a500: "#c4a572", a600: "#b79a68", a700: "#a38a61", alt: "#6b697f",
+    success: "#9db698", warning: "#d1af72", danger: "#d58a8a", info: "#a1b6c8",
+    warningInk: "#eed2a0", dangerInk: "#ecc0ba", infoInk: "#cad7e5",
+    planDefault: "#c8a774", planGoal: "#869f86", planEvent: "#aea1c7", plan4: "#b67079", now: "#e29688",
+    glass: "#1a1d1e", overlay: "#0a0d10", titleFrom: "#f6f0e0", titleTo: "#d9ccb4",
+    cdDark: "#1a1c20", cdMid: "#343338", cdLight: "#c4ad84", panel: 0.96,
+    shades: { onAccentSoft: "#e8cca0", glassStrong: "#232526", relaxBg: "#101315" },
   },
 ];
 

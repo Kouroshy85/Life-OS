@@ -3,6 +3,7 @@ import { THEMES, themeById, type Theme } from "../../domain/themes";
 import { t } from "../../i18n";
 import { setTheme, useApp } from "../../state/store";
 import { Menu } from "../../ui/primitives";
+import abbeyPreview from "../../assets/dark-fantasy/vesper-abbey-preview.webp";
 
 /** A small disc showing a theme's colours. */
 export function ThemeSwatch({ theme, size = 18 }: { theme: Theme; size?: number }) {
@@ -66,12 +67,14 @@ export function ThemeSection() {
               style={{ background: option.bg, color: option.text, borderColor: on ? option.a400 : undefined }}
               onClick={() => setTheme(option.id)}
             >
-              <span className="theme-card__mock" aria-hidden="true">
+              {option.id === "dark-fantasy" ? (
+                <img className="theme-card__art" src={abbeyPreview} alt="" loading="lazy" />
+              ) : <span className="theme-card__mock" aria-hidden="true">
                 <i style={{ background: option.bg3 }} />
                 <b style={{ background: option.a600 }} />
                 <em style={{ background: option.planGoal }} />
                 <u style={{ background: option.planEvent }} />
-              </span>
+              </span>}
               <strong>{t.themeNames[option.id]}</strong>
               <small style={{ color: option.text2 }}>{t.themeBlurbs[option.id]}</small>
               {on && (

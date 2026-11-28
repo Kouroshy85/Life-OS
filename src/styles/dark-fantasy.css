@@ -1,0 +1,166 @@
+/* The sharper surfaces and brass edges also carry through to dialogs and forms. */
+:root[data-theme="dark-fantasy"] {
+  --r-xs: 3px;
+  --r-sm: 4px;
+  --r-md: 5px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --line: rgb(var(--a400) / .19);
+  --line-strong: rgb(var(--a400) / .32);
+  --glass-tint: rgb(var(--glass-rgb) / .95);
+  --glass-tint-strong: rgb(var(--glass-strong-rgb) / .98);
+  --fantasy-display: Georgia, "Times New Roman", var(--font);
+}
+
+:root[lang="fa"][data-theme="dark-fantasy"] { --fantasy-display: var(--font); }
+
+[data-theme="dark-fantasy"] .ambient { background: var(--bg); }
+[data-theme="dark-fantasy"] .ambient__orb { display: none; }
+.abbey-backdrop {
+  background: linear-gradient(to bottom, rgb(var(--bg-rgb) / .96), rgb(var(--bg-rgb) / .88)),
+    url("../assets/dark-fantasy/astrolabe.webp") center / cover;
+}
+.relax .abbey-backdrop {
+  background: linear-gradient(to bottom, rgb(var(--bg-rgb) / .65), rgb(var(--bg-rgb) / .78)),
+    url("../assets/dark-fantasy/vesper-abbey.webp") center / cover;
+}
+
+[data-theme="dark-fantasy"] :is(.sidebar, .tabbar, .welcome__hero, .now-card) {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg) !important; /* The shared glass sets an inline radius. */
+  background: var(--bg-2);
+  box-shadow: var(--shadow-soft);
+}
+[data-theme="dark-fantasy"] :is(.sidebar__new, .sidebar__logo, .navitem, .btn:not(.btn--icon, .quick-add-trigger)) {
+  border-radius: var(--r-sm);
+}
+[data-theme="dark-fantasy"] .sidebar__brand { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+[data-theme="dark-fantasy"] .sidebar__name { font: 500 23px/1.25 Georgia, serif; letter-spacing: -.03em; }
+[data-theme="dark-fantasy"] .navitem--active { border-inline-start: 2px solid var(--violet-400); }
+[data-theme="dark-fantasy"] :is(.sidebar__new, .btn--primary) {
+  background: linear-gradient(165deg, var(--violet-400), var(--violet-600));
+  box-shadow: inset 0 0 0 1px rgb(var(--ink) / .22);
+}
+[data-theme="dark-fantasy"] :is(.sidebar__new, .btn--primary):hover { background: var(--violet-400); }
+[data-theme="dark-fantasy"] :is(.sidebar__new, .btn--primary, .navitem):focus-visible { box-shadow: var(--focus-ring); }
+[data-theme="dark-fantasy"] :is(.page-title, .finance-heading h1, .welcome__title, .now__title, .section-title) {
+  font-family: var(--fantasy-display);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+[data-theme="dark-fantasy"] .page-head:not(.today-masthead) {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-strong);
+}
+[data-theme="dark-fantasy"] :is(.card, .stat, .goal-tile) {
+  background: linear-gradient(125deg, var(--card), var(--bg-2));
+}
+.theme-card__art { width: 100%; height: 34px; object-fit: cover; object-position: center 36%; margin-bottom: 8px; }
+
+/* The hero's content sets its height, including with long summaries and in Persian. */
+[data-theme="dark-fantasy"]:not(.lite) .today-masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 0;
+  min-height: clamp(264px, 23vw, 352px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+}
+[data-theme="dark-fantasy"]:not(.lite) .today-masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(to top, rgb(var(--well) / .98), rgb(var(--well) / .25) 42%, transparent 75%),
+    linear-gradient(90deg, rgb(var(--well) / .82), rgb(var(--well) / .52) 42%, transparent 75%),
+    url("../assets/dark-fantasy/vesper-abbey.webp") center 38% / cover;
+}
+[dir="rtl"][data-theme="dark-fantasy"] .today-masthead::before,
+[dir="rtl"][data-theme="dark-fantasy"] :is(.welcome__hero, .now-card)::after { transform: scaleX(-1); }
+[data-theme="dark-fantasy"]:not(.lite) .today-masthead__copy {
+  padding: clamp(24px, 3.5vw, 54px);
+  padding-bottom: 20px;
+  max-width: 75%;
+}
+[data-theme="dark-fantasy"] .today-head { align-items: baseline; gap: 6px 16px; }
+[data-theme="dark-fantasy"] .live-clock { font: 500 var(--fs-sm)/1.4 var(--font); color: var(--violet-300); letter-spacing: .06em; }
+[data-theme="dark-fantasy"] .live-clock small { font-size: .85em; color: inherit; }
+[data-theme="dark-fantasy"] .today-masthead .eyebrow { color: var(--violet-300); }
+[data-theme="dark-fantasy"] .today-masthead .page-sub { font-size: var(--fs-md); color: var(--text); }
+
+.abbey-frame {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 10px;
+  border-top: 1px solid var(--line-strong);
+  background: rgb(var(--well) / .8);
+  color: var(--violet-300);
+}
+.abbey-frame button { flex: 0 0 44px; height: 44px; display: grid; place-items: center; color: var(--violet-400); }
+.abbey-frame button:hover, .abbey-frame button:focus-visible { color: var(--text); background: var(--accent-soft); }
+.abbey-frame__legend {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  font: italic 14px/1.35 var(--fantasy-display);
+}
+.abbey-frame__legend::before, .abbey-frame__legend::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.abbey-vision { position: absolute; z-index: -1; pointer-events: none; inset: 0 0 44px; overflow: hidden; }
+.abbey-vision--sun { background: radial-gradient(ellipse at 80% 0%, rgb(var(--a300) / .48), transparent 65%); animation: abbey-light 5.4s ease-in-out both; }
+.abbey-vision--sun i {
+  position: absolute; top: -40%; left: 72%; width: 3%; height: 170%;
+  transform: rotate(26deg); transform-origin: top;
+  background: linear-gradient(90deg, transparent, rgb(var(--a300) / .6), transparent);
+  animation: abbey-rays 5.4s ease-out both;
+}
+.abbey-vision--sun i:nth-child(2) { left: 83%; width: 8%; }
+.abbey-vision--sun i:nth-child(3) { left: 92%; width: 2%; }
+.abbey-vision--moon { background: linear-gradient(to bottom, rgb(var(--alt) / .7), transparent); animation: abbey-light 5.4s ease-in-out both; }
+.abbey-vision--moon i {
+  position: absolute; inset-inline-end: 27%; top: 13%; width: clamp(32px, 4vw, 60px); aspect-ratio: 1;
+  border-radius: 50%; background: radial-gradient(circle at 70% 22%, var(--text), var(--info) 58%, rgb(var(--alt)));
+  box-shadow: 0 0 28px rgb(var(--info-rgb) / .55);
+  animation: abbey-moonrise 5.4s ease-out both;
+}
+@keyframes abbey-light { 0%, 100% { opacity: 0; } 20%, 77% { opacity: 1; } }
+@keyframes abbey-rays { from { transform: rotate(16deg); } to { transform: rotate(32deg); } }
+@keyframes abbey-moonrise { from { transform: translateY(36px); } to { transform: translateY(-8px); } }
+
+[data-theme="dark-fantasy"]:not(.lite) :is(.welcome__hero, .now-card)::after {
+  z-index: 0;
+  opacity: 1;
+  background: linear-gradient(90deg, var(--bg-2) 15%, rgb(var(--bg2-rgb) / .94) 44%, rgb(var(--bg2-rgb) / .2) 79%),
+    url("../assets/dark-fantasy/astrolabe.webp") center right / cover;
+}
+[data-theme="dark-fantasy"]:not(.lite) :is(.welcome__title, .welcome__lead, .now-card .now) { max-width: 65%; }
+
+@media (max-width: 820px) {
+  [data-theme="dark-fantasy"]:not(.lite) .today-masthead { min-height: 284px; }
+  [data-theme="dark-fantasy"]:not(.lite) .today-masthead::before {
+    background: linear-gradient(to top, var(--bg) 12%, rgb(var(--well) / .86) 36%, transparent 83%),
+      url("../assets/dark-fantasy/vesper-abbey-mobile.webp") center top / cover;
+  }
+  [data-theme="dark-fantasy"]:not(.lite) .today-masthead__copy { max-width: 100%; padding: 100px 18px 16px; }
+  [data-theme="dark-fantasy"]:not(.lite) :is(.welcome__hero, .now-card)::after {
+    background: linear-gradient(to top, var(--bg-2) 10%, rgb(var(--bg2-rgb) / .93) 56%, rgb(var(--bg2-rgb) / .72)),
+      url("../assets/dark-fantasy/astrolabe.webp") right top / cover;
+  }
+  [data-theme="dark-fantasy"]:not(.lite) :is(.welcome__title, .welcome__lead, .now-card .now) { max-width: 100%; }
+  .abbey-frame { padding-inline: 2px; }
+  .abbey-frame__legend { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abbey-vision, .abbey-vision i { animation: none; }
+}
